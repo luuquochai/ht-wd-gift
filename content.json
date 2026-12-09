@@ -51,8 +51,8 @@
   "countdownPast": "Đã diễn ra",
   "calendarEventTitle": "Đám cưới {groomFull} & {brideFull}",
   "calendarEventDetails": "Tiệc cưới của {groomFull} & {brideFull} tại {venueAddress}",
-  "mapEmbedUrl": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d541.0140133092069!2d108.2839094!3d15.8394676!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31420f29eb55e1af%3A0x30be022c5c852c2f!2zTmjDoCBIw6BuZywgS2jDoWNoIHPhuqFuIE3hu7kgU8ahbg!5e1!3m2!1svi!2s!4v1796810650861!5m2!1svi!2s\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-  "mapDirectionsUrl": "https://maps.app.goo.gl/V9qff8bqCCBqQbYg8",
+  "mapEmbedUrl": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d953.9060493560718!2d108.28388406601094!3d15.839542454513873!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31420f29eb55e1af%3A0x30be022c5c852c2f!2zTmjDoCBIw6BuZywgS2jDoWNoIHPhuqFuIE3hu7kgU8ahbg!5e1!3m2!1svi!2s!4v1796810788924!5m2!1svi!2s\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+  "mapDirectionsUrl": "https://maps.app.goo.gl/Qim7fn8FCGiPV24D6",
   "creditLink": "https://chungdoi.com",
   "credit": "chungdoi.com",
   "gallery": [
@@ -98,7 +98,7 @@
     "volume": 0.5
   },
   "giftHint": "Nhấn Để Mở",
-  "mapImage": "",
+  "mapImage": "https://maps.app.goo.gl/Qim7fn8FCGiPV24D6",
   "ogImage": "images/og.jpg",
   "ogFrom": "uploads/3882f030577c.jpg",
   "autoScroll": 1,
