@@ -230,7 +230,10 @@
     var m = /^([^.]+)\.github\.io$/.exec(location.hostname), seg = location.pathname.split('/')[1];
     return m && seg && seg !== 'admin' ? m[1] + '/' + seg : GH_DEFAULT.repo;
   }
-  function ghCfg() { try { return Object.assign({}, GH_DEFAULT, { repo: ghGuess() }, JSON.parse(localStorage.getItem('ghcfg') || '{}')); } catch (e) { return Object.assign({}, GH_DEFAULT, { repo: ghGuess() }); } }
+  // Each site keeps its own login (key includes the repo) and ALWAYS writes to the repo of the site it is opened on,
+  // so two sites on the same github.io origin can never overwrite each other.
+  var GHKEY = 'ghcfg:' + ghGuess();
+  function ghCfg() { var st = {}; try { st = JSON.parse(localStorage.getItem(GHKEY) || '{}'); } catch (e) {} return Object.assign({}, GH_DEFAULT, st, { repo: ghGuess() }); }
   function b64utf8(str) { var b = new TextEncoder().encode(str), s = ''; for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
   function unb64utf8(b64) { var s = atob(b64.replace(/\s/g, '')), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
   function gh(path, method, body) {
@@ -257,25 +260,26 @@
     mode: 'github',
     check: function () { return Promise.resolve(!!ghCfg().token); },
     login: function () {
-      var verify = function () { return gh('').then(function (r) { if (!r.permissions || !r.permissions.push) { localStorage.removeItem('ghcfg'); throw new Error('Token không có quyền ghi (Contents: Read and write) vào repo này'); } }); };
+      var verify = function () { return gh('').then(function (r) { if (!r.permissions || !r.permissions.push) { localStorage.removeItem(GHKEY); throw new Error('Token không có quyền ghi (Contents: Read and write) vào repo này'); } }); };
       if (AUTH && !SETUP) { // normal login: password decrypts the token stored in admin/auth.json
         var pw = $('#pw').value;
         return decryptToken(AUTH, pw).then(function (token) {
-          localStorage.setItem('ghcfg', JSON.stringify({ repo: AUTH.repo, branch: AUTH.branch, token: token }));
+          if (AUTH.repo !== ghGuess()) throw new Error('Mật khẩu/token này thuộc repo ' + AUTH.repo + ', không phải trang này (' + ghGuess() + ')');
+          localStorage.setItem(GHKEY, JSON.stringify({ repo: ghGuess(), branch: AUTH.branch, token: token }));
           return verify();
         }, function () { throw new Error('Sai mật khẩu'); });
       }
       // one-time setup: token + chosen password -> commit encrypted admin/auth.json
-      var c = { repo: $('#ghRepo').value.trim(), branch: $('#ghBranch').value.trim() || 'main', token: $('#ghToken').value.trim() }, np = $('#ghNewPw').value;
+      var c = { repo: ghGuess(), branch: $('#ghBranch').value.trim() || 'main', token: $('#ghToken').value.trim() }, np = $('#ghNewPw').value;
       if (!np) return Promise.reject(new Error('Hãy đặt mật khẩu admin (VD: admin123)'));
-      localStorage.setItem('ghcfg', JSON.stringify(c));
+      localStorage.setItem(GHKEY, JSON.stringify(c));
       return verify().then(function () { return encryptToken(c, np); }).then(function (blob) {
         return gh('/contents/admin/auth.json?ref=' + encodeURIComponent(c.branch)).then(function (r) { return r.sha; }, function () { return undefined; }).then(function (sha) {
           return gh('/contents/admin/auth.json', 'PUT', { message: 'Set admin password', content: b64utf8(JSON.stringify(blob)), sha: sha, branch: c.branch });
         });
       });
     },
-    logout: function () { localStorage.removeItem('ghcfg'); return Promise.resolve(); },
+    logout: function () { localStorage.removeItem(GHKEY); return Promise.resolve(); },
     load: function () {
       var c = ghCfg();
       return gh('/contents/content.json?ref=' + encodeURIComponent(c.branch)).then(function (r) { ghSha = r.sha; return JSON.parse(unb64utf8(r.content)); });
