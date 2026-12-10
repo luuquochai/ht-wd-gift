@@ -16,18 +16,18 @@
   "groomOrder": "Cô Dâu",
   "brideFull": "Lưu Quốc Hải",
   "brideOrder": "Chú Rể",
-  "ceremonyPlace": "HÔN LỄ ĐƯỢC CỬ HÀNH TẠI\nTƯ GIA NAM",
+  "ceremonyPlace": "HÔN LỄ ĐƯỢC CỬ HÀNH TẠI\nTƯ GIA NỮ",
   "albumTitle": "Album Ảnh",
-  "partyTitle": "TRÂN TRỌNG KÍNH MỜI QUÝ KHÁCH!",
+  "partyTitle": "TRÂN TRỌNG KÍNH MỜI BẠN!",
   "partyIntro": "ĐẾN DỰ BUỔI TIỆC CHUNG VUI DIỄN RA VÀO LÚC:",
   "receptionLabel": "Giờ đón khách",
   "partyStartLabel": "Giờ đón khách",
-  "receptionTime": "11:00",
+  "receptionTime": "",
   "countdownTitle": "Cùng đếm ngược",
   "addToCalendar": "Thêm vào lịch",
   "rsvpButton": "",
-  "venueTitle": "Tiệc cưới sẽ tổ chức tại: ",
-  "venueAddress": "Nhà Hàng, Khách sạn Mỹ Sơn",
+  "venueTitle": "Tiệc cưới sẽ tổ chức tại: TƯ GIA NỮ",
+  "venueAddress": "Thôn Phú Sơn, xã Lục Sơn, TP Bắc Ninh\n (Thôn Bãi Đá, xã Bình Sơn cũ)",
   "directionsLabel": "Chỉ đường",
   "dressTitle": "",
   "dressDesc": "",
@@ -41,18 +41,18 @@
   "openButton": "Mở thiệp",
   "heroPhoto": "uploads/3882f030577c.jpg",
   "ceremonyAtPrefix": "VÀO LÚC",
-  "ceremonyTime": "09:00",
-  "ceremonyDate": "2027-01-03",
-  "ceremonyLunar": "Tức ngày 26 tháng 11 năm Bính Ngọ",
+  "ceremonyTime": "10:00",
+  "ceremonyDate": "2026-12-20",
+  "ceremonyLunar": "Tức ngày 12 tháng 11 năm Bính Ngọ",
   "partyDate": "2026-12-20",
-  "partyTime": "11:00",
-  "partyLunar": "Tức ngày 26 tháng 11 năm Bính Ngọ",
+  "partyTime": "08:00",
+  "partyLunar": "Tức ngày 12 tháng 11 năm Bính Ngọ",
   "monthPrefix": "THÁNG ",
   "countdownPast": "Đã diễn ra",
   "calendarEventTitle": "Đám cưới {groomFull} & {brideFull}",
   "calendarEventDetails": "Tiệc cưới của {groomFull} & {brideFull} tại {venueAddress}",
-  "mapEmbedUrl": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d953.9060493560718!2d108.28388406601094!3d15.839542454513873!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31420f29eb55e1af%3A0x30be022c5c852c2f!2zTmjDoCBIw6BuZywgS2jDoWNoIHPhuqFuIE3hu7kgU8ahbg!5e1!3m2!1svi!2s!4v1796810788924!5m2!1svi!2s\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-  "mapDirectionsUrl": "https://maps.app.goo.gl/Qim7fn8FCGiPV24D6",
+  "mapEmbedUrl": "https://www.google.com/maps?cid=917921109445981564&output=embed",
+  "mapDirectionsUrl": "https://maps.app.goo.gl/NveVPuYVVwjxBzCz8?g_st=ic",
   "creditLink": "https://chungdoi.com",
   "credit": "chungdoi.com",
   "gallery": [
@@ -98,12 +98,153 @@
     "volume": 0.5
   },
   "giftHint": "Nhấn Để Mở",
-  "mapImage": "https://maps.app.goo.gl/Qim7fn8FCGiPV24D6",
+  "mapImage": "",
   "ogImage": "images/og.jpg",
   "ogFrom": "uploads/3882f030577c.jpg",
   "autoScroll": 1,
   "autoScrollSpeed": 50,
   "guestPrefix": "TRÂN TRỌNG KÍNH MỜI:",
-  "guests": [],
+  "guests": [
+    {
+      "name": "V/C BẠN TÂM",
+      "slug": "vc-ban-tam"
+    },
+    {
+      "name": "BẠN DUY + ❤️",
+      "slug": "ban-duy"
+    },
+    {
+      "name": "BẠN CHƯ + ❤️",
+      "slug": "ban-chu"
+    },
+    {
+      "name": "BẠN HUYỀN + ❤️",
+      "slug": "ban-huyen"
+    },
+    {
+      "name": "V/C BẠN HUYỀN",
+      "slug": "vc-ban-huyen"
+    },
+    {
+      "name": "BẠN HUẾ + ❤️",
+      "slug": "ban-hue"
+    },
+    {
+      "name": "V/C BẠN NHÃ",
+      "slug": "vc-ban-nha"
+    },
+    {
+      "name": "V/C BẠN LIÊN",
+      "slug": "vc-ban-lien"
+    },
+    {
+      "name": "V/C BẠN NHUNG",
+      "slug": "vc-ban-nhung"
+    },
+    {
+      "name": "V/C BẠN MẠNH",
+      "slug": "vc-ban-manh"
+    },
+    {
+      "name": "BẠN THANH TÙNG + ❤️",
+      "slug": "ban-thanh-tung"
+    },
+    {
+      "name": "BẠN THUỲ LINH + ❤️",
+      "slug": "ban-thuy-linh"
+    },
+    {
+      "name": "BẠN THƯƠNG + ❤️",
+      "slug": "ban-thuong"
+    },
+    {
+      "name": "BẠN NGỌC ANH + ❤️",
+      "slug": "ban-ngoc-anh"
+    },
+    {
+      "name": "BẠN THANH HUYỀN + HẢI ANH",
+      "slug": "ban-thanh-huyen-hai-anh"
+    },
+    {
+      "name": "V/C BẠN PHƯƠNG ANH CÙNG EM ZIN IU",
+      "slug": "vc-ban-phuong-anh-cung-em-zin-iu"
+    },
+    {
+      "name": "V/C BẠN MƠ CÙNG EM LẠC LẠC IU",
+      "slug": "vc-ban-mo-cung-em-lac-lac-iu"
+    },
+    {
+      "name": "V/C EM CẨM TÚ",
+      "slug": "vc-em-cam-tu"
+    },
+    {
+      "name": "V/C EM THƯƠNG",
+      "slug": "vc-em-thuong"
+    },
+    {
+      "name": "V/C ANH ĐÔNG",
+      "slug": "vc-anh-dong"
+    },
+    {
+      "name": "V/C ANH TÙNG",
+      "slug": "vc-anh-tung"
+    },
+    {
+      "name": "V/C CHỊ VÂN",
+      "slug": "vc-chi-van"
+    },
+    {
+      "name": "V/C EM QUANG",
+      "slug": "vc-em-quang"
+    },
+    {
+      "name": "V/C ANH VŨ",
+      "slug": "vc-anh-vu"
+    },
+    {
+      "name": "ANH PHÚ + ❤️",
+      "slug": "anh-phu"
+    },
+    {
+      "name": "EM TRANG",
+      "slug": "em-trang"
+    },
+    {
+      "name": "EM LY + ❤️",
+      "slug": "em-ly"
+    },
+    {
+      "name": "Bạn Hương Ly",
+      "slug": "ban-huong-ly"
+    },
+    {
+      "name": "Bạn Ngọc Bích",
+      "slug": "ban-ngoc-bich"
+    },
+    {
+      "name": "Bạn Ánh Ánh",
+      "slug": "ban-anh-anh"
+    },
+    {
+      "name": "Bạn Nhung Đặng",
+      "slug": "ban-nhung-dang"
+    },
+    {
+      "name": "Bạn Chúc Ngô",
+      "slug": "ban-chuc-ngo"
+    },
+    {
+      "name": "Bạn Hà Anh",
+      "slug": "ban-ha-anh"
+    },
+    {
+      "name": "Bạn Ngọc Ánh",
+      "slug": "ban-ngoc-anh-2"
+    },
+    {
+      "name": "Các thầy giáo, cô giáo, cô chú/anh/chị nhân viên trường THCS Bình Sơn",
+      "slug": "thcs-binh-son"
+    }
+  ],
   "guestbookApi": "https://script.google.com/macros/s/AKfycbxmZK4n-ZG8eY40r_JeVngPtWuR1vWMfG48NDKh43IO2dbehjpevThxZVh52eaHZjtCBg/exec"
 }
